@@ -1,0 +1,181 @@
+/* Using TailwindCSS via CDN, this file is for custom styles defined in styles.md */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&family=DM+Serif+Text&display=swap');
+
+/* Custom properties - LT Big Brother brand */
+:root {
+    --primary: 48 100% 50%;        /* #FFCE00 - Yellow */
+    --secondary: 256 52% 36%;      /* #402C8C - Purple */
+    --accent: 48 100% 65%;         /* Lighter gold */
+    --danger: 256 52% 36%;         /* Purple */
+    --background: 256 40% 8%;      /* Deep dark purple */
+    --surface: 0 0% 85%;
+    --foreground: 256 40% 8%;
+    --muted: 0 0% 40%;
+
+    --shadow-elegant: 0 10px 30px -10px hsl(var(--foreground) / 0.25);
+}
+
+/* Video Background - removed, using Tailwind classes in HTML */
+
+.font-headline {
+    font-family: 'Playfair Display', serif; /* Using a more common serif as Host Grotesk is premium */
+}
+
+.font-body {
+    font-family: 'Inter', sans-serif;
+}
+
+.font-serif {
+    font-family: 'DM Serif Text', serif;
+}
+
+.glass {
+    background: hsl(0 0% 100% / 0.08);
+    backdrop-filter: blur(16px);
+    border: 1px solid hsl(0 0% 100% / 0.12);
+    box-shadow: var(--shadow-elegant);
+}
+
+/* Custom Button Styles - Pseudo-element animation */
+.custom-button {
+    position: relative;
+    overflow: hidden;
+    color: white;
+}
+
+.custom-button span {
+    position: relative;
+    z-index: 10;
+    color: white;
+}
+
+.custom-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 150%;
+    height: 100%;
+    transform: skewX(-30deg) translateX(-110%);
+    transition: transform 250ms ease-out;
+    z-index: 0;
+}
+
+.custom-button:hover::before {
+    transform: skewX(-30deg) translateX(-10%);
+}
+
+/* Primary Variant (Purple) */
+.custom-button-primary::before {
+    background-color: hsl(var(--secondary));
+}
+
+/* Secondary Variant (Yellow) */
+.custom-button-secondary::before {
+    background-color: hsl(var(--primary));
+}
+
+/* Custom scrollbar for form - Modern glassmorphism style */
+.overflow-y-auto {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(64, 44, 140, 0.6) transparent;
+}
+
+.overflow-y-auto::-webkit-scrollbar {
+    width: 6px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(64, 44, 140, 0.6), rgba(64, 44, 140, 0.8));
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(4px);
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(64, 44, 140, 0.8), rgba(64, 44, 140, 1));
+    box-shadow: 0 0 10px rgba(64, 44, 140, 0.5);
+}
+
+
+/* Signature-specific styles */
+.signature-container {
+    font-family: Verdana, sans-serif;
+    font-size: 12px;
+    color: #333;
+}
+
+.signature-container-dark {
+    color: #f1f1f1;
+}
+
+.signature-container a {
+    color: #402C8C;
+    text-decoration: none;
+}
+
+.signature-container-dark a {
+    color: #402C8C;
+}
+
+.signature-photo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Responsive Cropper.js styles */
+#crop-modal .cropper-container {
+    max-width: 100% !important;
+    max-height: 35vh !important;
+    height: 35vh !important;
+    width: 100% !important;
+}
+
+@media (min-width: 640px) {
+    #crop-modal .cropper-container {
+        max-height: 45vh !important;
+        height: 45vh !important;
+    }
+}
+
+@media (min-width: 768px) {
+    #crop-modal .cropper-container {
+        max-height: 50vh !important;
+        height: 50vh !important;
+    }
+}
+
+/* Ensure cropper image is responsive */
+#crop-modal img {
+    max-width: 100%;
+    max-height: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Ensure cropper canvas fits properly */
+#crop-modal .cropper-canvas,
+#crop-modal .cropper-crop-box {
+    max-width: 100% !important;
+}
+
+/* Make cropper controls touch-friendly on mobile */
+@media (max-width: 640px) {
+    #crop-modal .cropper-point,
+    #crop-modal .cropper-line {
+        width: 12px !important;
+        height: 12px !important;
+    }
+    
+    #crop-modal .cropper-point.point-se {
+        width: 16px !important;
+        height: 16px !important;
+    }
+}
